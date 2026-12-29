@@ -35,11 +35,16 @@ const FIRST = hhmm(first);
 const FIRST_END = hhmm(first + 7);
 
 /** Opens Headlamp with the Tatar theme chosen and the clock fixed at `when`. */
-async function open(page, url, when) {
+async function open(page, url, when, { welcomed = true } = {}) {
   await page.clock.setFixedTime(when);
-  await page.addInitScript(theme => {
-    window.localStorage.setItem('headlampThemePreference', theme);
-  }, THEME);
+  await page.addInitScript(
+    ([theme, dismissed]) => {
+      window.localStorage.setItem('headlampThemePreference', theme);
+      // Since 0.47 Headlamp greets a new browser with a welcome dialog.
+      if (dismissed) window.localStorage.setItem('headlamp.welcome.dismissed', 'true');
+    },
+    [THEME, welcomed]
+  );
   await page.goto(url);
 }
 
@@ -128,6 +133,30 @@ test('theme, carpet and Tatar sidebar on the pods list', async ({ page }) => {
   await shot(page, 'headlamp-pods');
 });
 
+test('every sub-entry of the sidebar has a Tatar name', async ({ page }) => {
+  // Headlamp opens the group of the page it is on, one group at a time.
+  const groups = [
+    'Саклагыч',
+    'Челтәр',
+    'Шлюз (бета)',
+    'Куркынычсызлык',
+    'Көйләүләр',
+    'Җайланмалар (альфа)',
+  ];
+  const sidebar = page.locator('.MuiDrawer-paper').first();
+  await open(page, `/c/${CLUSTER}/pods`, WORKING);
+  const seen = [];
+  for (const name of groups) {
+    await sidebar.getByText(name, { exact: true }).first().click();
+    await expect(sidebar.locator('.MuiCollapse-entered .MuiListItemText-primary').first()).toBeVisible();
+    await page.waitForTimeout(600);
+    seen.push(...(await sidebar.locator('.MuiCollapse-entered .MuiListItemText-primary').allInnerTexts()));
+    if (name === 'Куркынычсызлык') await shot(page, 'headlamp-security');
+  }
+  expect(seen.length).toBeGreaterThan(20);
+  expect(seen.filter(text => !/[А-Яа-яӘәӨөҮүҖҗҢңҺһ]/.test(text))).toEqual([]);
+});
+
 test('the home sidebar in Tatar on the settings page', async ({ page }) => {
   await open(page, '/settings/general', WORKING);
   const sidebar = page.locator('.MuiDrawer-paper').first();
@@ -163,4 +192,16 @@ test('the tea break overlay, and skipping it', async ({ page }) => {
   await overlay.getByRole('button', { name: /skip this break/ }).click();
   await expect(overlay).toBeHidden();
   await expect(page.getByText(/It's tea time! 6 min left/)).toBeVisible();
+});
+
+test("a new browser meets Headlamp's welcome first, then the tea break", async ({ page }) => {
+  await open(page, `/c/${CLUSTER}/pods`, TEA_TIME, { welcomed: false });
+  const welcome = page.getByRole('dialog', { name: 'Welcome to Headlamp' });
+  await expect(welcome).toBeVisible();
+  await welcome.getByRole('button', { name: /close/i }).click();
+  await expect(welcome).toBeHidden();
+  const overlay = page.getByRole('dialog', { name: /КЫСТЫБЫЙ ТӘНӘФЕСЕ/ });
+  await expect(overlay).toBeVisible();
+  await overlay.getByRole('button', { name: /skip this break/ }).click();
+  await expect(overlay).toBeHidden();
 });

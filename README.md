@@ -87,7 +87,7 @@ kubectl proxy --port=8001 --www=/path/to/tatarnetes-ui --www-prefix=/ui/
 - **Келәм** — сул панель артында татар келәме.
 - **Чәй тәнәфесе** — `ayda` һәм бу панель белән бер үк график: өстә 🍵 тамгасы,
   тәнәфестә — келәм өстендә чәй экраны («Ашыгыч эш» төймәсе белән).
-- **Татарча атамалар** — Headlamp 0.46 менюсы тулысынча (Кузаклар, Харита,
+- **Татарча атамалар** — Headlamp 0.47 менюсы тулысынча (Кузаклар, Харита,
   Шлюз, Куркынычсызлык, Махсус ресурслар…) һәм таблица баганалары
   («Хәл / Status»). Атамалар — tatarnetes
   [сүзлеге](https://github.com/tatar-ncf/tatarnetes/blob/main/docs/terminology.tt.md)
@@ -104,8 +104,8 @@ kubectl proxy --port=8001 --www=/path/to/tatarnetes-ui --www-prefix=/ui/
 | ![Headlamp: кузаклар](docs/media/headlamp-pods.png) | ![Headlamp: чәй](docs/media/headlamp-tea-break.png) |
 | **Татарнетес бите / The plugin's page** | **Төеннәр / Nodes** |
 | ![Headlamp: Татарнетес бите](docs/media/headlamp-plugin-page.png) | ![Headlamp: төеннәр](docs/media/headlamp-nodes.png) |
-| **Көйләүләр / Settings** | |
-| ![Headlamp: көйләүләр](docs/media/headlamp-settings.png) | |
+| **Көйләүләр / Settings** | **Куркынычсызлык / Security** |
+| ![Headlamp: көйләүләр](docs/media/headlamp-settings.png) | ![Headlamp: куркынычсызлык](docs/media/headlamp-security.png) |
 
 ```bash
 cd headlamp-plugin
@@ -159,7 +159,7 @@ the dashboard upstream recommends now that the Kubernetes Dashboard is archived:
 - **Tea breaks** on the same schedule as `ayda` and this panel: a 🍵 chip in the
   app bar, and during a break a tea screen over the carpet, with a button to
   skip it for an emergency.
-- **Tatar names** for the whole Headlamp 0.46 menu (Кузаклар, Харита, Шлюз,
+- **Tatar names** for the whole Headlamp 0.47 menu (Кузаклар, Харита, Шлюз,
   Куркынычсызлык, Махсус ресурслар…) and in table headers ("Хәл / Status").
   The terms follow the tatarnetes
   [glossary](https://github.com/tatar-ncf/tatarnetes/blob/main/docs/terminology.tt.md),

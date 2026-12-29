@@ -21,7 +21,7 @@ Dashboard'ның **тотрыклы (stable)** чыгарылышларына б
 | | |
 |---|---|
 | Апстрим | Kubernetes Dashboard **kubernetes-dashboard-7.14.0** (`.upstream-version`) |
-| Киләсе тег | `v7.14.0-tatar.0` |
+| Киләсе тег | `v7.14.0-tatar.2` |
 | Kubernetes API | җанлы режим турыдан-туры core/apps API'ларын укый (`/api/v1`, `/apis/apps/v1`); Kubernetes 1.36 (kind) белән сыналды, `ayda` — 1.37 |
 
 **Мөһим:** `kubernetes/dashboard` репозиториесе архивланды (соңгы push — 2026 ел гыйнвары),
@@ -45,7 +45,7 @@ Since Dashboard 7.x the upstream tag is the Helm chart name, e.g.
 `kubernetes-dashboard-7.14.0`. `.upstream-version` stores it **verbatim** (the
 watch compares it as-is); our tag is `v7.14.0-tatar.N`.
 
-**Current upstream:** kubernetes-dashboard-7.14.0 → next tag `v7.14.0-tatar.0`.
+**Current upstream:** kubernetes-dashboard-7.14.0 → next tag `v7.14.0-tatar.2`.
 Live mode reads the core/apps APIs directly (`/api/v1`, `/apis/apps/v1`); tested
 against Kubernetes 1.36 (kind) and alongside `ayda` on kubectl 1.37.
 
