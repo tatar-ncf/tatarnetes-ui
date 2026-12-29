@@ -26,7 +26,7 @@ export const MSG = {
   glossary: 'Сүзлек / Glossary',
 };
 
-/** Sidebar entries of Headlamp 0.46 (frontend/src/components/Sidebar/
+/** Sidebar entries of Headlamp 0.47 (frontend/src/components/Sidebar/
     useSidebarItems.tsx), by their stable name, in Tatar. Terms are those of
     the tatarnetes glossary (docs/terminology.tt.md), whose "Headlamp menu"
     section holds the ones first proposed here. */
@@ -86,6 +86,8 @@ export const SIDEBAR: Record<string, string> = {
   serviceAccounts: 'Хезмәт хисаплары',
   roles: 'Рольләр',
   roleBindings: 'Роль бәйләнешләре',
+  clusterTrustBundles: 'Төркем ышаныч җыелмалары',
+  certificateSigningRequests: 'Сертификат имзалау гаризалары',
   // Көйләүләр / configuration
   config: 'Көйләүләр',
   configMaps: 'Көйләмәләр',
@@ -100,11 +102,15 @@ export const SIDEBAR: Record<string, string> = {
   leases: 'Арендалар',
   mutatingWebhookConfigurations: 'Үзгәртүче вебхуклар',
   validatingWebhookConfigurations: 'Тикшерүче вебхуклар',
+  mutatingAdmissionPolicies: 'Үзгәртүче кертү сәясәтләре',
+  mutatingAdmissionPolicyBindings: 'Үзгәртүче сәясәт бәйләнешләре',
   // Җайланмалар / devices (DRA)
   devices: 'Җайланмалар (альфа)',
   deviceClasses: 'Җайланма сыйныфлары',
   resourceClaims: 'Ресурс таләпләре',
   resourceClaimTemplates: 'Ресурс таләбе калыплары',
+  resourceSlices: 'Ресурс кисәкләре',
+  poolAvailability: 'Пулдагы буш җайланмалар',
   // Бүлү / scheduling
   scheduling: 'Бүлү (альфа)',
   podGroups: 'Кузак берләшмәләре',

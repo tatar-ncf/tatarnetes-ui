@@ -55,9 +55,9 @@ describe('assets and names', () => {
   });
 });
 
-/* Every entry Headlamp 0.46 can put in its sidebars, by stable name
-   (frontend/src/components/Sidebar/useSidebarItems.tsx at v0.46.0). */
-const HEADLAMP_046_SIDEBAR = [
+/* Every entry Headlamp 0.47 can put in its sidebars, by stable name
+   (frontend/src/components/Sidebar/useSidebarItems.tsx at v0.47.0). */
+const HEADLAMP_047_SIDEBAR = [
   'home',
   'notifications',
   'settings',
@@ -106,6 +106,8 @@ const HEADLAMP_046_SIDEBAR = [
   'serviceAccounts',
   'roles',
   'roleBindings',
+  'clusterTrustBundles',
+  'certificateSigningRequests',
   'config',
   'configMaps',
   'secrets',
@@ -119,10 +121,14 @@ const HEADLAMP_046_SIDEBAR = [
   'leases',
   'mutatingWebhookConfigurations',
   'validatingWebhookConfigurations',
+  'mutatingAdmissionPolicies',
+  'mutatingAdmissionPolicyBindings',
   'devices',
   'deviceClasses',
   'resourceClaims',
   'resourceClaimTemplates',
+  'resourceSlices',
+  'poolAvailability',
   'scheduling',
   'podGroups',
   'compositePodGroups',
@@ -132,12 +138,12 @@ const HEADLAMP_046_SIDEBAR = [
 ];
 
 describe('sidebar', () => {
-  it('has a Tatar name for every entry of Headlamp 0.46', () => {
-    const missing = HEADLAMP_046_SIDEBAR.filter(name => !SIDEBAR[name]);
+  it('has a Tatar name for every entry of Headlamp 0.47', () => {
+    const missing = HEADLAMP_047_SIDEBAR.filter(name => !SIDEBAR[name]);
     expect(missing).toEqual([]);
   });
   it('writes the names in Cyrillic Tatar, abbreviations aside', () => {
-    for (const name of HEADLAMP_046_SIDEBAR) {
+    for (const name of HEADLAMP_047_SIDEBAR) {
       const words = SIDEBAR[name].replace(/\b(HTTP|GRPC|TCP|UDP|TLS|HPA|VPA|PDB)\b/g, '');
       expect(words).not.toMatch(/[A-Za-z]/);
     }

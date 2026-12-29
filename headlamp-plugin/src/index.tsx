@@ -162,9 +162,9 @@ function TatarBar() {
 
 registerAppBarAction(TatarBar);
 
-/* Татарча меню: атама исем буенча алыштырыла (Headlamp 0.46 менюсы тулысынча).
+/* Татарча меню: атама исем буенча алыштырыла (Headlamp 0.47 менюсы тулысынча).
    Tatar menu: labels are swapped by the entries' stable names, for the whole
-   menu of Headlamp 0.46, in the cluster sidebar and in the home one. The
+   menu of Headlamp 0.47, in the cluster sidebar and in the home one. The
    "home" entry is the cluster itself when there is a single cluster. */
 type SidebarEntryProps = Parameters<Parameters<typeof registerSidebarEntryFilter>[0]>[0];
 
@@ -181,7 +181,7 @@ function tatarLabel(entry: SidebarEntryProps): SidebarEntryProps {
 
 registerSidebarEntryFilter(tatarLabel);
 
-/* The home sidebar's filter is in Headlamp 0.46 but not yet typed in
+/* The home sidebar's filter is in Headlamp 0.47 but not yet typed in
    @kinvolk/headlamp-plugin 0.14: reach it through the runtime library. */
 const registerHomeSidebarEntryFilter = (pluginLib as unknown as Record<string, unknown>)
   .registerHomeSidebarEntryFilter as
