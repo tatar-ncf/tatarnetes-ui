@@ -104,8 +104,8 @@ kubectl proxy --port=8001 --www=/path/to/tatarnetes-ui --www-prefix=/ui/
 | ![Headlamp: кузаклар](docs/media/headlamp-pods.png) | ![Headlamp: чәй](docs/media/headlamp-tea-break.png) |
 | **Татарнетес бите / The plugin's page** | **Төеннәр / Nodes** |
 | ![Headlamp: Татарнетес бите](docs/media/headlamp-plugin-page.png) | ![Headlamp: төеннәр](docs/media/headlamp-nodes.png) |
-| **Көйләүләр / Settings** | |
-| ![Headlamp: көйләүләр](docs/media/headlamp-settings.png) | |
+| **Көйләүләр / Settings** | **Куркынычсызлык / Security** |
+| ![Headlamp: көйләүләр](docs/media/headlamp-settings.png) | ![Headlamp: куркынычсызлык](docs/media/headlamp-security.png) |
 
 ```bash
 cd headlamp-plugin
